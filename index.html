@@ -886,10 +886,10 @@ body.pres-open{overflow:hidden;}
         <strong>mejores experiencias</strong>
       </div>
       <div class="update-badge">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 3v3M16 3v3"/></svg></div>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
         <div>
-          <div class="lbl">Periodo analizado</div>
-          <div class="val" id="epaPeriodo">10 Set. 2026</div>
+          <div class="lbl">Última actualización</div>
+          <div class="val" id="epaActualizado">–</div>
         </div>
       </div>
     </header>
@@ -2368,7 +2368,14 @@ function findResolucionFallback(){
 
 function renderEpaKpis(){
   var data = currentEpaData();
-  $('epaPeriodo').textContent = epaMonthLabel() || '–';
+  // Última actualización = último día con encuestas en toda la base (no cambia con el filtro de mes)
+  (function(){
+    var MES = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'], u = '';
+    Object.keys(EPA.byMonth || {}).forEach(function(k){
+      (EPA.byMonth[k].evolDiaria || []).forEach(function(d){ if(d.dia && k+'-'+d.dia > u) u = k+'-'+d.dia; });
+    });
+    $('epaActualizado').textContent = u ? u.slice(8,10)+' '+MES[+u.slice(5,7)-1]+' '+u.slice(0,4) : '–';
+  })();
   var ids5 = ['epa-kpi-total','epa-kpi-epa','epa-kpi-empatia','epa-kpi-esfuerzo','epa-kpi-resolucion'];
   if(!data){
     ids5.forEach(function(id){ $(id).textContent='–'; });
