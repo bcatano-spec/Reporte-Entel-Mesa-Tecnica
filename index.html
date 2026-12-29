@@ -1945,6 +1945,7 @@ function aseTramo(p, fin){
 // Cesado (a la fecha de corte) o inactivo: fuera del avance. "Inactivo" es el estado de hoy: solo vale para el mes en curso.
 function aseFuera(p, fin, mesEnCurso){
   if(!p) return false;
+  if(aseNorm(p.h).indexOf('BACK ') === 0) return true;   // Back Hogar no se monitorea: fuera del avance
   var e = aseNorm(p.e);
   return e === 'CESADO' ? (!p.c || p.c <= fin) : (e === 'INACTIVO' && mesEnCurso);
 }
@@ -2011,7 +2012,7 @@ function openAvanceAsesores(){
           return '<tr><td style="color:#94a3b8">' + (i+1) + '</td><td style="font-weight:700">' + esc(p.n) + '</td><td>' + esc(p.j||'–') + '</td><td>' + esc(p.h||'–')
             + '</td><td>' + (tr ? tr[1] : '–') + '</td><td>' + fF(p.i) + '</td><td>' + esc(p.e||'–') + (p.c ? ' (' + fF(p.c) + ')' : '') + '</td></tr>'; }).join('')
       + '</tbody></table></div>' : '')
-    + '<div style="font-size:10.5px;color:#94a3b8;margin-top:8px;">Activos = ejecutivos del canal en la dotación de Operaciones más cualquier otro asesor evaluado que no figure en ella. No se consideran los cesados ni los inactivos (vacaciones, licencia o día libre a la fecha de la dotación). Antigüedad: OJT/Inducción según la dotación; si no, meses desde el ingreso al centro.</div>';
+    + '<div style="font-size:10.5px;color:#94a3b8;margin-top:8px;">Activos = ejecutivos del canal en la dotación de Operaciones más cualquier otro asesor evaluado que no figure en ella. No se consideran Back Hogar, los cesados ni los inactivos (vacaciones, licencia o día libre a la fecha de la dotación). Antigüedad: OJT/Inducción según la dotación; si no, meses desde el ingreso al centro.</div>';
   $('ase-modal').classList.remove('hidden');
 }
 document.addEventListener('click', function(e){
