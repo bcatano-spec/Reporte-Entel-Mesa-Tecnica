@@ -1934,6 +1934,8 @@ function avgField(rows, key){
    cuentan, ni como evaluados ni como pendientes (ver aseFuera). Antigüedad: OJT/Inducción según la dotación; si no, meses desde el ingreso al centro hasta el fin del mes. */
 var ASE_TRAMOS = [['ojt','OJT'],['1-3 meses','1 - 3 meses'],['3-6 meses','3 - 6 meses'],['más de 6 meses','Más de 6 meses'],['', 'Sin dato']];
 var aseAvance = null;
+// Back y Front Hogar Fibra no van en el avance (29/12/2026) y MT no tiene otras habilidades: no se muestra. true = volver a mostrarlo.
+var ASE_MOSTRAR = false;
 function aseNorm(s){ return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/\s+/g,' ').trim(); }
 function aseTramo(p, fin){
   if(!p) return '';
@@ -1955,6 +1957,7 @@ function aseBarra(pc, alto){ return '<div class="ase-bar" style="height:'+alto+'
 function renderAvanceAsesores(data){ try { calcularAvanceAsesores(data); } catch(e){ aseAvance = null; console.warn('Avance de asesores:', e); } }
 function calcularAvanceAsesores(data){
   aseAvance = null;
+  if(!ASE_MOSTRAR){ $('kpi-adh-total').classList.remove('kpi-click'); $('kpi-adh-total').removeAttribute('title'); return; }
   var cap = $('kpi-adh-total-caption');
   if(!data || typeof DOTACION_EJEC === 'undefined' || !DOTACION_EJEC || !DOTACION_EJEC.filas.length) return;
   var ini = adhMonth + '-01', ult = new Date(+adhMonth.slice(0,4), +adhMonth.slice(5,7), 0), hoy = new Date(), tope = ult < hoy ? ult : hoy;
